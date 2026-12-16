@@ -30,7 +30,7 @@ def concept(theme, kind):
     if akey:
         try:
             out = http_json("https://api.anthropic.com/v1/messages",
-                {"model": "claude-sonnet-4-5", "max_tokens": 4000,
+                {"model": "claude-sonnet-4-6", "max_tokens": 4000,
                  "messages": [{"role": "user", "content": prompt}]},
                 {"x-api-key": akey, "anthropic-version": "2023-06-01"})
             text = out["content"][0]["text"].strip().strip("`")
