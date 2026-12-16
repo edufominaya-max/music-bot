@@ -27,7 +27,7 @@ def concept(theme, kind):
     prompt = PROMPT.format(theme=theme, kind=kind)
     gkey = os.environ.get("GEMINI_API_KEY", "")
     if gkey:
-        out = http_json("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" + gkey,
+        out = http_json("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent?key=" + gkey,
             {"contents": [{"parts": [{"text": prompt}]}],
              "generationConfig": {"responseMimeType": "application/json"}}, {})
         return json.loads(out["candidates"][0]["content"]["parts"][0]["text"])
