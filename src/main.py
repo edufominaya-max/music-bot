@@ -18,6 +18,20 @@ def http_json(url, payload, headers):
 
 def concept(theme):
     prompt = PROMPT.format(theme=theme)
+
+    akey = os.environ.get("ANTHROPIC_API_KEY", "")
+    if akey:
+        try:
+            out = http_json("https://api.anthropic.com/v1/messages",
+                {"model": "claude-sonnet-4-5", "max_tokens": 4000,
+                 "messages": [{"role": "user", "content": prompt}]},
+                {"x-api-key": akey, "anthropic-version": "2023-06-01"})
+            text = out["content"][0]["text"].strip().strip("`")
+            if text.startswith("json"):
+                text = text[4:]
+            return json.loads(text)
+        except Exception as e:
+            print("Anthropic fallo:", e)
     gkey = os.environ.get("GEMINI_API_KEY", "")
     if gkey:
         try:
