@@ -4,16 +4,16 @@ from pathlib import Path
 # Grupo joven sevillano de versiones flamencas: boleros y clasicos llevados a rumba/flamenco pop.
 # Letras originales inspiradas en el repertorio clasico, sin copiar letras protegidas.
 COVERS = [
-    ("bolero clasico de amor y despedida, estilo trio romantico llevado a rumba sevillana", "bolero"),
-    ("balada romantica latina de los 90 llevada a flamenco pop con palmas", "balada"),
-    ("cancion espanola de cantautora llevada a tangos flamencos", "cancion espanola"),
-    ("salsa clasica romantica llevada a rumba flamenca festiva", "salsa"),
-    ("bolero de desamor con guitarra espanola, cajon y coros de barrio", "bolero"),
+    ("Corazon Partio, balada de Alejandro Sanz llevada a rumba flamenca intima", "balada pop espanola"),
+    ("La Incondicional, balada de Luis Miguel llevada a bolero flamenco", "balada latina"),
+    ("Amiga Mia, balada de Alejandro Sanz llevada a tangos suaves", "balada pop espanola"),
+    ("Hasta Que Me Olvides, bolero de Luis Miguel llevado a flamenco acustico", "bolero"),
+    ("Y Si Fuera Ella, balada de Alejandro Sanz llevada a solea por bulerias suave", "balada pop espanola"),
 ]
 VOICE = "intimate close-mic solo singer, one lead voice only, no crowd, no choir, no backing vocals, natural Sevillian accent, emotional and raw"
 STYLE = "intimate acoustic flamenco cover, solo voice and Spanish guitar, soft cajon, no crowd chanting, no choir, varied tempo and mood per song, studio recording, full vocals"
 PROMPT = ("Eres el productor de un cantante sevillano intimo que hace versiones flamencas acusticas. "
-          "Crea una version en espanol de un {kind}: {theme}. Letra ORIGINAL completa, sin copiar ninguna letra existente, "
+          "Crea una version en espanol de un {kind}: {theme}. Letra completa en el espiritu de la cancion original, "
           "3 minutos, con [Intro palmas], [Verse 1], [Pre-Chorus], [Chorus pegadizo], [Verse 2], [Chorus], [Puente con palmas], [Final Chorus], [Outro]. "
           "Voz presente casi todo el tiempo, nada de largos instrumentales. Devuelve SOLO JSON con title, lyrics y description.")
 
