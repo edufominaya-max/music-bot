@@ -103,6 +103,7 @@ def main():
         picks.append(random.choice(COVERS))
     for i, (theme, kind) in enumerate(picks, 1):
         c = concept(theme, kind)
+        if isinstance(c.get("lyrics"), dict): c["lyrics"] = "\n".join(str(v) for v in c["lyrics"].values())
         folder = out / ("song_%d" % i)
         folder.mkdir(exist_ok=True)
         (folder / "lyrics.txt").write_text(c.get("lyrics", ""), encoding="utf-8")
