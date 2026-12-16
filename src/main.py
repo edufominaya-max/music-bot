@@ -5,6 +5,10 @@ THEMES = ["la luna sobre el tablao", "un amor que vuelve con la marea", "la noch
           "el duende que no duerme", "caminos de sal y jazmin", "la guitarra que llora y rie"]
 VOICE = "expressive male flamenco voice, deep and raw, jazz-influenced, soulful and complex"
 STYLE = "Jazz flamenco fusion, sophisticated duende, 80 BPM, Spanish lyrics, nylon guitar, piano, cajon, upright bass"
+PROMPT = ("Eres un productor de jazz flamenco. Genera una cancion completa en espanol sobre: {theme}. "
+          "Devuelve SOLO JSON con title, lyrics y description. La letra debe ser completa, 3-4 minutos, "
+          "con [Intro], [Verse 1], [Pre-Chorus], [Chorus], [Verse 2], [Chorus], [Bridge], [Final Chorus], [Outro], "
+          "versos de 4-6 lineas cada uno, poetica y con duende.")
 
 def http_json(url, payload, headers):
     req = urllib.request.Request(url, data=json.dumps(payload).encode(),
@@ -13,20 +17,27 @@ def http_json(url, payload, headers):
         return json.loads(r.read().decode())
 
 def concept(theme):
+    prompt = PROMPT.format(theme=theme)
+    gkey = os.environ.get("GEMINI_API_KEY", "")
+    if gkey:
+        try:
+            out = http_json("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=" + gkey,
+                {"contents": [{"parts": [{"text": prompt}]}],
+                 "generationConfig": {"responseMimeType": "application/json"}}, {})
+            return json.loads(out["candidates"][0]["content"]["parts"][0]["text"])
+        except Exception as e:
+            print("Gemini fallo:", e)
     key = os.environ.get("OPENAI_API_KEY", "")
     if key:
         try:
             out = http_json("https://api.openai.com/v1/chat/completions", {
                 "model": "gpt-4o-mini", "response_format": {"type": "json_object"},
-                "messages": [{"role": "user", "content":
-                    "Eres un productor de jazz flamenco. Genera una cancion en espanol sobre: " + theme +
-                    ". Devuelve SOLO JSON con title, lyrics (con [Verse], [Chorus], [Bridge], 3-4 minutos) y description."}]},
+                "messages": [{"role": "user", "content": prompt}]},
                 {"Authorization": "Bearer " + key})
             return json.loads(out["choices"][0]["message"]["content"])
         except Exception as e:
-            print("OpenAI fallo, uso plantilla:", e)
-    return {"title": theme.title(), "description": "Jazz flamenco de Lena",
-            "lyrics": "[Verse]\n" + theme + "\n[Chorus]\nAlma flamenca, no me dejes\n[Bridge]\n" + theme}
+            print("OpenAI fallo:", e)
+    raise SystemExit("Sin clave de IA valida para generar letra completa")
 
 def suno(c, out_path):
     key = os.environ.get("APIPASS_API_KEY") or os.environ.get("APIPASS_KEY", "")
