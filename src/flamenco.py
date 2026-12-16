@@ -10,9 +10,9 @@ COVERS = [
     ("salsa clasica romantica llevada a rumba flamenca festiva", "salsa"),
     ("bolero de desamor con guitarra espanola, cajon y coros de barrio", "bolero"),
 ]
-VOICE = "young Sevillian flamenco group, male and female voices in harmony, palmas, festive rumba energy, Instagram viral cover style"
-STYLE = "Sevillian flamenco pop rumba, young group cover version, palmas, cajon, Spanish guitar strumming not soloing, 95 BPM, catchy chorus, full vocals throughout, minimal instrumental breaks"
-PROMPT = ("Eres el productor de un grupo joven sevillano que hace versiones flamencas virales en Instagram. "
+VOICE = "intimate close-mic solo singer, one lead voice only, no crowd, no choir, no backing vocals, natural Sevillian accent, emotional and raw"
+STYLE = "intimate acoustic flamenco cover, solo voice and Spanish guitar, soft cajon, no crowd chanting, no choir, varied tempo and mood per song, studio recording, full vocals"
+PROMPT = ("Eres el productor de un cantante sevillano intimo que hace versiones flamencas acusticas. "
           "Crea una version en espanol de un {kind}: {theme}. Letra ORIGINAL completa, sin copiar ninguna letra existente, "
           "3 minutos, con [Intro palmas], [Verse 1], [Pre-Chorus], [Chorus pegadizo], [Verse 2], [Chorus], [Puente con palmas], [Final Chorus], [Outro]. "
           "Voz presente casi todo el tiempo, nada de largos instrumentales. Devuelve SOLO JSON con title, lyrics y description.")
