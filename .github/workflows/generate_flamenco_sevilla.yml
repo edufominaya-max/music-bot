@@ -1,0 +1,35 @@
+name: Generate Flamenco Sevilla covers
+
+on:
+  workflow_dispatch:
+    inputs:
+      songs:
+        description: "Number of songs to generate"
+        required: true
+        default: "5"
+        type: choice
+        options: ["1", "2", "3", "5"]
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Generate flamenco covers
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          APIPASS_API_KEY: ${{ secrets.APIPASS_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python -m src.flamenco --count ${{ inputs.songs }}
+      - name: Upload generated songs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: flamenco-sevilla-${{ github.run_number }}
+          path: output/
+          retention-days: 30
+          if-no-files-found: ignore
