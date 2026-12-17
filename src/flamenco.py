@@ -10,8 +10,8 @@ COVERS = [
     ("Hasta Que Me Olvides, bolero de Luis Miguel llevado a flamenco acustico", "bolero"),
     ("Y Si Fuera Ella, balada de Alejandro Sanz llevada a solea por bulerias suave", "balada pop espanola"),
 ]
-VOICE = "young Sevillian male singers harmonizing together, flamenquito style, cheerful street-party energy, natural Andalusian accent"
-STYLE = "flamenquito, flamenco pop rumba, Spanish guitars strumming, palmas, cajon, upbeat 100 BPM, group harmonies, festive Andalusian party, catchy singalong chorus"
+VOICE = "young Andalusian group Azotea, male singers harmonizing, flamenquito party energy with pop-funk smoothness, natural accent"
+STYLE = "flamenquito pop fusion, Spanish guitars and palmas like La Cuarta Cuerda, festive rumba like Grupo Salitre, pop funk and R&B touches like Baraka, cajon, upbeat, singalong chorus, group harmonies"
 PROMPT = ("Eres el productor de un cantante sevillano intimo que hace versiones flamencas acusticas. "
           "Crea una version en espanol de un {kind}: {theme}. Letra completa en el espiritu de la cancion original, "
           "3 minutos, con [Intro palmas], [Verse 1], [Pre-Chorus], [Chorus pegadizo], [Verse 2], [Chorus], [Puente con palmas], [Final Chorus], [Outro]. "
